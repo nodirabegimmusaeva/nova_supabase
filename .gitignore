@@ -15,3 +15,10 @@ coverage/
 # Logs and OS files
 *.log
 .DS_Store
+
+# Supabase local state and browser artifacts
+supabase/.temp/
+supabase/.branches/
+output/
+.playwright-cli/
+*.tsbuildinfo
