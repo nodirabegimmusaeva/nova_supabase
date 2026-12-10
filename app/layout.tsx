@@ -7,5 +7,18 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return (
+    <html lang="en">
+      <body className="isolate min-h-dvh">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 -z-10 bg-cover bg-center"
+          style={{
+            backgroundImage: "linear-gradient(180deg, rgba(11, 11, 15, 0.72), rgba(11, 11, 15, 0.88)), url('/kdrama-wallpaper.webp')",
+          }}
+        />
+        {children}
+      </body>
+    </html>
+  );
 }
