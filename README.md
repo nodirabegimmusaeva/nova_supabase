@@ -8,8 +8,8 @@ Seven questions match a player to one of six K-drama characters using determinis
 
 1. **Install dependencies:** `npm install` (Node.js 22.13 or newer required; `.nvmrc` selects Node 22).
 2. **Set environment variables:** copy `.env.example` to `.env.local`, then fill in `NEXT_PUBLIC_SUPABASE_ANON_KEY` with your project's public anon key. The project URL is already supplied. Use only the anon key; never use a service role key. Restart the dev server after changing these values.
-3. **Apply the migration:** run `npx supabase login`, `npx supabase link --project-ref zbmxgknwkmpcjugoygat`, then `npx supabase db push`. Alternatively, run `supabase/migrations/0001_matches.sql` once in the Supabase SQL editor. It creates the single `matches` table, anonymous read/insert policies, the Realtime publication entry, and three demo rows. The exact supplied SQL is an initial migration; do not run it repeatedly.
-4. **Start the app:** `npm run dev`. For a production check, run `npm run build`, then `npm start`.
+3. **Apply the migration:** run `npx supabase login`, `npx supabase link --project-ref zbmxgknwkmpcjugoygat`, then `npx supabase db push`. Alternatively, run `supabase/migrations/0001_matches.sql` once, then `supabase/migrations/0002_matches_grants.sql` in the Supabase SQL editor. These create the single `matches` table, anonymous read/insert policies and grants, the Realtime publication entry, and three demo rows. The exact supplied SQL is an initial migration; do not run it repeatedly.
+4. **Start the app:** `npm run dev`. For a production check, run `npm run build`. The static deployment files are written to `out/`.
 5. **Open both views:** on the laptop, open `http://YOUR_LAPTOP_LAN_IP:3000/screen`; on a phone on the same Wi-Fi, scan its QR code or open `http://YOUR_LAPTOP_LAN_IP:3000/`. Open the wall using the LAN IP rather than `localhost` so its same-origin QR code is reachable from the phone.
 
 ## Demo checks
@@ -29,3 +29,7 @@ Seven questions match a player to one of six K-drama characters using determinis
 - No image assets: characters use emoji and their supplied accent colors.
 
 `lib/characters.ts` and `lib/questions.ts` preserve the supplied data. `lib/matching.ts` contains pure scoring and matching functions. `supabase/migrations/0001_matches.sql` preserves the supplied SQL.
+
+## Hosted version
+
+The project uses Next.js static export (`output: export`) for Sites hosting. Both the quiz and `/screen/` run in the browser and connect directly to Supabase. Public environment variables are baked into the build; rebuild and redeploy after changing them. The hosting manifest lives in `.openai/hosting.json`.
